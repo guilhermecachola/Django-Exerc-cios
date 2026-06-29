@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ cliente.nome }}</title>
+</head>
+<body>
+  <h1>{{ cliente.nome }}</h1>
+  <h2>Reservas</h2>
+  <ul>
+    {% for r in reservas %}
+      <li>
+        {{ r.data }} às {{ r.hora }} —
+        <a href="{% url 'restaurante' r.restaurante.id %}">{{ r.restaurante.nome }}</a>
+        ({{ r.num_pessoas }} pessoas)
+      </li>
+    {% empty %}
+      <li>Sem reservas.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

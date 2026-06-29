@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ rest.nome }}</title>
+</head>
+<body>
+  <h1>{{ rest.nome }}</h1>
+  <p>{{ rest.localizacao }} | Capacidade: {{ rest.capacidade }} pessoas</p>
+
+  <h2>Menu</h2>
+  <ul>
+    {% for prato in pratos %}
+      <li>{{ prato.nome }} — {{ prato.preco }}€</li>
+    {% empty %}
+      <li>Menu não disponível.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Reservas</h2>
+  <ul>
+    {% for r in reservas %}
+      <li>{{ r.data }} {{ r.hora }} — {{ r.cliente.nome }} ({{ r.num_pessoas }} pessoas)</li>
+    {% empty %}
+      <li>Sem reservas.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

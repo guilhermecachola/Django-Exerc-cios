@@ -1,0 +1,13 @@
+<!-- templates/escola/por_estudante.html -->
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><title>Escola</title></head>
+<body>
+  <h1>Cursos por estudante</h1>
+  {% for est in estudantes %}
+    <h2>{{ est.nome }}</h2>
+    <ul>
+      {% for curso in est.cursos.all %}
+        <li>{{ curso.nome }} — Prof. {{ curso.professor.nome }}</li>
+      {% empty %}<li>Sem inscrições.</li>{% endfor %}
+    </ul>
+  {% endfor %}
+</body></html>

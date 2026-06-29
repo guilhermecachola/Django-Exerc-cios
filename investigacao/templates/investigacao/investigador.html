@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ inv.nome }}</title>
+</head>
+<body>
+  <h1>{{ inv.nome }}</h1>
+  <h2>Projetos coordenados</h2>
+  <ul>
+    {% for p in inv.projetos_principais.all %}
+      <li>{{ p.titulo }} ({{ p.data_inicio }})</li>
+    {% empty %}
+      <li>Nenhum.</li>
+    {% endfor %}
+  </ul>
+  <h2>Projetos como associado</h2>
+  <ul>
+    {% for p in inv.projetos_associados.all %}
+      <li>{{ p.titulo }} — coord. {{ p.principal.nome }}</li>
+    {% empty %}
+      <li>Nenhum.</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'projetos' %}">← Voltar</a>
+</body>
+</html>

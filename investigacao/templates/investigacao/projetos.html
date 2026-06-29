@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Projetos</title>
+</head>
+<body>
+  <h1>Projetos</h1>
+  {% for p in projetos %}
+    <h2>{{ p.titulo }}</h2>
+    <p>{{ p.resumo }}</p>
+    <p>Início: {{ p.data_inicio }} | Principal: {{ p.principal.nome }}</p>
+    <p>Associados:
+      {% for inv in p.associados.all %}
+        {{ inv.nome }}{% if not forloop.last %}, {% endif %}
+      {% empty %}
+        nenhum
+      {% endfor %}
+    </p>
+    <h3>Entregáveis</h3>
+    <ul>
+      {% for e in p.entregaveis.all %}
+        <li>{{ e.get_tipo_display }} — {{ e.data_entrega }} —
+          <a href="{{ e.link }}">link</a>
+        </li>
+      {% empty %}
+        <li>Sem entregáveis.</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</body>
+</html>
